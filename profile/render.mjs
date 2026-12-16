@@ -217,13 +217,43 @@ const faceGrid = await (async () => {
     .greyscale()
     .raw()
     .toBuffer();
-  // squares brighter than `background` (0-255) count as the plain backdrop: drawn as empty squares
-  const inside = (i) => plain[i] < background && inEllipse(i);
+  // backdrop = squares brighter than `background` (0-255) reachable from the edge (flood fill),
+  // so bright spots inside the face (forehead highlights) stay and the halo at the hair edge goes.
   const inEllipse = (i) => {
     const x = ((i % 40) + 0.5) / 40;
     const y = (Math.floor(i / 40) + 0.5) / 40;
     return ((x - mask.cx) / mask.rx) ** 2 + ((y - mask.cy) / mask.ry) ** 2 <= 1;
   };
+  const bg = new Uint8Array(1600);
+  const queue = [];
+  for (let i = 0; i < 1600; i++) {
+    const x = i % 40;
+    const y = Math.floor(i / 40);
+    if (!inEllipse(i) || ((x === 0 || y === 0 || x === 39 || y === 39) && plain[i] >= background)) {
+      bg[i] = 1;
+      queue.push(i);
+    }
+  }
+  while (queue.length) {
+    const i = queue.pop();
+    const x = i % 40;
+    for (const j of [x > 0 ? i - 1 : -1, x < 39 ? i + 1 : -1, i - 40, i + 40]) {
+      if (j >= 0 && j < 1600 && !bg[j] && plain[j] >= background) {
+        bg[j] = 1;
+        queue.push(j);
+      }
+    }
+  }
+  // one cleanup pass on the silhouette edge: drop lone squares and light fringe squares
+  const nb = (i) => [i % 40 > 0 ? i - 1 : -1, i % 40 < 39 ? i + 1 : -1, i - 40, i + 40].filter((j) => j >= 0 && j < 1600);
+  const edge = [];
+  for (let i = 0; i < 1600; i++) {
+    if (bg[i]) continue;
+    const bgN = nb(i).filter((j) => bg[j]).length;
+    if (bgN >= 3 || (bgN && plain[i] >= background - 40)) edge.push(i);
+  }
+  for (const i of edge) bg[i] = 1;
+  const inside = (i) => !bg[i];
   const vals = [...buf].filter((_, i) => inside(i)).sort((a, b) => a - b);
   const lo = vals[Math.floor(vals.length * 0.03)];
   const hi = vals[Math.floor(vals.length * 0.97)];
