@@ -6,17 +6,17 @@
   "photo": {
     "file": "avatar.png",
     "crop": {
-      "left": 137,
-      "top": 105,
-      "size": 971
+      "left": 195,
+      "top": 140,
+      "size": 850
     },
     "mask": {
-      "cx": 0.5,
-      "cy": 0.5,
-      "rx": 0.485,
-      "ry": 0.485
+      "cx": 0.502,
+      "cy": 0.53,
+      "rx": 0.535,
+      "ry": 0.535
     },
-    "contrast": 3,
+    "contrast": 2,
     "background": 238
   },
   "about": [
