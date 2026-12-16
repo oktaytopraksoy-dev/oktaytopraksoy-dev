@@ -6,15 +6,15 @@
   "photo": {
     "file": "avatar.png",
     "crop": {
-      "left": 300,
-      "top": 120,
-      "size": 680
+      "left": 137,
+      "top": 105,
+      "size": 971
     },
     "mask": {
       "cx": 0.5,
       "cy": 0.5,
-      "rx": 0.5,
-      "ry": 0.5
+      "rx": 0.485,
+      "ry": 0.485
     },
     "contrast": 3,
     "background": 238
