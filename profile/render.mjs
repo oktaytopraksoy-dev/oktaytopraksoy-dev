@@ -201,15 +201,25 @@ function icon(T, slug, x, y, size, color) {
 // ---------- cards ----------
 
 const faceGrid = await (async () => {
-  const { file, crop, mask, contrast = 4 } = config.photo;
-  const buf = await sharp(fileURLToPath(new URL(file, DIR)))
+  const { file, crop, mask, contrast = 0, background = 256 } = config.photo;
+  let img = sharp(fileURLToPath(new URL(file, DIR)))
+    .flatten({ background: "#ffffff" })
+    .extract({ left: crop.left, top: crop.top, width: crop.size, height: crop.size })
+    .resize(40, 40)
+    .greyscale();
+  // ponytail: local contrast only for busy photos; plain-background photos read fine without it
+  if (contrast) img = img.clahe({ width: 25, height: 25, maxSlope: contrast });
+  const buf = await img.raw().toBuffer();
+  const plain = await sharp(fileURLToPath(new URL(file, DIR)))
+    .flatten({ background: "#ffffff" })
     .extract({ left: crop.left, top: crop.top, width: crop.size, height: crop.size })
     .resize(40, 40)
     .greyscale()
-    .clahe({ width: 25, height: 25, maxSlope: contrast }) // local contrast so the face reads at 40x40
     .raw()
     .toBuffer();
-  const inside = (i) => {
+  // squares brighter than `background` (0-255) count as the plain backdrop: drawn as empty squares
+  const inside = (i) => plain[i] < background && inEllipse(i);
+  const inEllipse = (i) => {
     const x = ((i % 40) + 0.5) / 40;
     const y = (Math.floor(i / 40) + 0.5) / 40;
     return ((x - mask.cx) / mask.rx) ** 2 + ((y - mask.cy) / mask.ry) ** 2 <= 1;

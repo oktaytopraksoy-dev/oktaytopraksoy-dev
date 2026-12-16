@@ -4,19 +4,20 @@
   "role": "Fullstack Developer",
   "location": "Ankara, Türkiye",
   "photo": {
-    "file": "avatar.jpg",
+    "file": "avatar.png",
     "crop": {
-      "left": 150,
-      "top": 115,
-      "size": 118
+      "left": 300,
+      "top": 120,
+      "size": 680
     },
     "mask": {
       "cx": 0.5,
-      "cy": 0.53,
-      "rx": 0.4,
-      "ry": 0.52
+      "cy": 0.5,
+      "rx": 0.5,
+      "ry": 0.5
     },
-    "contrast": 4
+    "contrast": 3,
+    "background": 238
   },
   "about": [
     {
