@@ -1,0 +1,131 @@
+{
+  "username": "oktaytopraksoy-dev",
+  "name": "OKTAY",
+  "role": "Fullstack Developer",
+  "location": "Ankara, Türkiye",
+  "photo": {
+    "file": "avatar.jpg",
+    "crop": {
+      "left": 150,
+      "top": 115,
+      "size": 118
+    },
+    "mask": {
+      "cx": 0.5,
+      "cy": 0.53,
+      "rx": 0.4,
+      "ry": 0.52
+    },
+    "contrast": 4
+  },
+  "about": [
+    {
+      "message": "work: fullstack developer at ADL Kurumsal Hizmetler",
+      "date": "today"
+    },
+    {
+      "message": "learn: Hono.js + TanStack, end to end",
+      "date": "this week"
+    },
+    {
+      "message": "ship: EasyMac, a macOS menu bar app",
+      "date": "Dec 2026"
+    },
+    {
+      "message": "init: first commit on GitHub",
+      "date": "Aug 2025"
+    }
+  ],
+  "stack": [
+    {
+      "name": "HTML",
+      "icon": "siHtml5"
+    },
+    {
+      "name": "CSS",
+      "icon": "siCss"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "siJavascript"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "SCSS",
+      "icon": "siSass"
+    },
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "TanStack",
+      "icon": "siTanstack"
+    },
+    {
+      "name": "Node.js",
+      "icon": "siNodedotjs"
+    },
+    {
+      "name": "Hono.js",
+      "icon": "siHono"
+    },
+    {
+      "name": "Docker",
+      "icon": "siDocker"
+    }
+  ],
+  "projects": [
+    {
+      "name": "EasyMac",
+      "url": "https://github.com/oktaytopraksoy-dev/easymac-releases",
+      "description": "A macOS menu bar app, shipped with signed builds and Sparkle auto-updates.",
+      "language": "Swift",
+      "tags": [
+        "macOS",
+        "Sparkle",
+        "menu bar"
+      ]
+    },
+    {
+      "name": "OpsQI Landing",
+      "url": "https://github.com/oktaytopraksoy-dev/landing-page",
+      "description": "Landing page for an AI ops platform, with a 3D Three.js scene and TR/EN switch.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "Three.js",
+        "i18n"
+      ]
+    },
+    {
+      "name": "theme-sweetalert2",
+      "url": "https://github.com/oktaytopraksoy-dev/theme-sweetalert2",
+      "description": "A light/dark theme switcher with SweetAlert2 dialogs that follow the theme.",
+      "language": "JavaScript",
+      "tags": [
+        "SweetAlert2",
+        "theming"
+      ]
+    },
+    {
+      "name": "calculator-app",
+      "url": "https://github.com/oktaytopraksoy-dev/calculator-app",
+      "description": "A clean calculator built with plain HTML, CSS and JavaScript.",
+      "language": "JavaScript",
+      "tags": [
+        "vanilla JS",
+        "Netlify"
+      ]
+    }
+  ],
+  "links": {
+    "instagram": "https://www.instagram.com/oktaytprksy",
+    "github": "https://github.com/oktaytopraksoy-dev",
+    "linkedin": "https://www.linkedin.com/in/oktay-topraksoy-24259a2bb",
+    "email": "oktaytopraksoy@gmail.com"
+  }
+}
