@@ -14,7 +14,7 @@
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 40 commits, 0 PRs, 0 issues, 0 stars, 9 repos"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: Swift 50%, JavaScript 32%, CSS 14%, HTML 3%, Shell 0%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: Swift 51%, JavaScript 31%, CSS 14%, HTML 3%, Shell 0%"></picture>
 </p>
 
 <p align="center">
